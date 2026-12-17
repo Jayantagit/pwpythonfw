@@ -1,0 +1,9 @@
+import openpyxl
+
+def loadWorkbook(file_path,sheet_name):   
+    workbook = openpyxl.load_workbook(file_path)
+    sheet=workbook[sheet_name]
+    l1 = []
+    for row in sheet.iter_rows(values_only=True):
+        l1.append(row)
+    return l1
