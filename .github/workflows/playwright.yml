@@ -1,51 +1,49 @@
-name: Playwright Python Tests
-
 on:
   push:
-    branches:
-      - master
+      branches:
+        - master
   pull_request:
-    branches:
-      - master
-  workflow_dispatch:    
-permissions:
-  contents: write
+      branches:
+        - master
+  workflow_dispatch:
+
+
 jobs:
-  playwright:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
+      - name: Checkout code
+        uses: actions/checkout@v3
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v4
         with:
-          python-version: '3.12'
-          cache: pip
-
-      - name: Install Python dependencies
+          python-version: '3.11'
+      - name: Install dependencies
         run: pip install -r requirements.txt
-
-      - name: Install Playwright Browser Dependencies
-        run: python -m playwright install --with-deps chromium
-
-      - name: Run pytest
-        env:
-          USERNAME: ${{ secrets.USERNAME }}
-          PASSWORD: ${{ secrets.PASSWORD }}
-        run: pytest test -v -s --alluredir=allure-results --disable-warnings
-      - name: Install Allure Commandline
+      - name: browser installation
+        run: playwright install
+      - name: run tests
+        run: pytest -v -s -n 6 --alluredir=allure-results
+      - name: install Allure commandline
         if: always()
-        run: sudo apt-add-repository ppa:qameta/allure -y && sudo apt-get update && sudo apt-get install allure -y 
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip wget
+          wget https://github.com/allure-framework/allure2/releases/download/2.27.0/allure-2.27.0.zip
+          unzip allure-2.27.0.zip
+          sudo mv allure-2.27.0 /opt/allure
+          sudo ln -s /opt/allure/bin/allure /usr/bin/allure
+          allure --version
+
       - name: Generate Allure Report
         if: always()
-        run: allure generate allure-results --clean -o allure-report    
-      - name: Upload Github Pages
+        run: |
+          allure generate allure-results -o allure-report --clean
+
+      - name: Deploy Allure Report to GitHub Pages
         if: always()
-        uses: peaceiris/actions-gh-pages@v3
+        uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
-          publish_dir: ./allure-report
+          publish_dir: allure-report
