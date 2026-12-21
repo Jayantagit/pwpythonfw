@@ -1,0 +1,7 @@
+"Status","Start Time","Stop Time","Duration in ms","Parent Suite","Suite","Sub Suite","Test Class","Test Method","Name","Description"
+"broken","Mon Dec 21 16:05:56 UTC 2026","Mon Dec 21 16:05:56 UTC 2026","0","test","test_home","","","","test_homeUIDD[chromium]",""
+"passed","Mon Dec 21 16:05:56 UTC 2026","Mon Dec 21 16:05:56 UTC 2026","1","test","test_home","","","","test_env",""
+"failed","Mon Dec 21 16:04:46 UTC 2026","Mon Dec 21 16:04:54 UTC 2026","8009","test","test_home","","","","test_homeUI[chromium]",""
+"broken","Mon Dec 21 16:05:56 UTC 2026","Mon Dec 21 16:05:56 UTC 2026","0","test","test_home","","","","test_excel_read_write",""
+"broken","Mon Dec 21 16:04:55 UTC 2026","Mon Dec 21 16:05:55 UTC 2026","60006","test","test_home","","","","test_add_iphone_to_cart[chromium]",""
+"passed","Mon Dec 21 16:05:56 UTC 2026","Mon Dec 21 16:05:56 UTC 2026","0","test","test_home","","","","test_ci",""
