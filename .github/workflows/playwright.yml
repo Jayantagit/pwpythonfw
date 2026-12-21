@@ -23,7 +23,7 @@ jobs:
       - name: browser installation
         run: playwright install
       - name: run tests
-        run: pytest -v -s -n 6 --alluredir=allure-results
+        run: pytest -v -s --alluredir=allure-results
       - name: install Allure commandline
         if: always()
         run: |
