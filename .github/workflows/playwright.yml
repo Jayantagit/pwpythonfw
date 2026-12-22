@@ -6,11 +6,16 @@ on:
       branches:
         - master
   workflow_dispatch:
+  schedule:
+    - cron: '15 21 25 * *' # minute hour day month day-of-week (UTC time)
 
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    env:
+      USERNAME: ${{ vars.USERNAME }}
+      PASSWORD: ${{ secrets.PASSWORD }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
