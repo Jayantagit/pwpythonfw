@@ -5,6 +5,15 @@ import pytest
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from pages.home import HomePage
 
+# # Replace pytest-playwright's deprecated fixture method.
+# @pytest.fixture(scope="session")
+# def base_url(pytestconfig):
+#     return (
+#         pytestconfig.getoption("--base-url")
+#         or pytestconfig.getini("base_url")
+#         or None
+#     )
+
 @pytest.fixture
 def appNav(page):
     page.goto("https://www.amazon.in/", wait_until="domcontentloaded", timeout=60000)
